@@ -1,4 +1,4 @@
-# My Daily Planner
+# Ahmad Khan
 
 Flask daily routine and productivity app. Google Sheets is the primary and only live application datastore. It stores tasks, categories, settings, and daily summaries; no local database file is required at runtime.
 

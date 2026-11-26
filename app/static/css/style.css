@@ -110,3 +110,12 @@ html[data-theme="dark"]{--bg:#111827;--panel:#1f2937;--text:#f3f4f6;--muted:#a6a
   .mobile-task-card{grid-template-columns:40px minmax(0,1fr) 54px}
   .page-heading .btn{font-size:12px}
 }
+
+.brand-photo{width:36px;height:36px;flex:0 0 36px;border:2px solid var(--line);border-radius:50%;object-fit:cover;object-position:center 34%;box-shadow:0 2px 6px rgba(23,32,51,.12)}
+.topbar-profile{display:flex;align-items:center;gap:8px;min-height:40px;padding:2px 12px 2px 3px;border:1px solid var(--line);border-radius:24px;background:var(--panel);color:var(--text);font-size:12px;font-weight:700;white-space:nowrap}
+.topbar-profile img{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;object-fit:cover;object-position:center 34%}
+@media(max-width:767px){
+  .topbar-profile{width:40px;height:40px;padding:2px;justify-content:center;gap:0;border:0;background:transparent}
+  .topbar-profile span{display:none}
+  .topbar-profile img{width:36px;height:36px}
+}

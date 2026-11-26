@@ -1,4 +1,4 @@
-const CACHE_NAME = "daily-planner-shell-v1";
+const CACHE_NAME = "ahmad-khan-shell-v2";
 const APP_SHELL = [
   "/",
   "/tasks",
@@ -11,7 +11,8 @@ const APP_SHELL = [
   "/static/js/charts.js",
   "/static/js/dashboard.js",
   "/static/js/tasks.js",
-  "/static/icons/app-icon.svg",
+  "/static/images/ahmad-khan.png",
+  "/static/icons/ahmad-khan-icon.png",
 ];
 
 self.addEventListener("install", event => {

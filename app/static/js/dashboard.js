@@ -433,7 +433,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const csv = [header,...rows].map(row => row.map(value => `"${String(value ?? "").replace(/"/g,'""')}"`).join(",")).join("\n");
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
-    link.download = `daily-planner-history-${todayISO()}.csv`;
+    link.download = `ahmad-khan-history-${todayISO()}.csv`;
     link.click();
   });
 

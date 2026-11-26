@@ -171,6 +171,22 @@ class DailyPlannerTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "SECRET_KEY"):
             create_app(DefaultSecretConfig)
 
+    def test_personal_branding_and_photo_assets_are_served(self):
+        dashboard = self.client.get("/")
+        self.assertEqual(dashboard.status_code, 200)
+        self.assertIn(b"Dashboard | Ahmad Khan", dashboard.data)
+        self.assertIn(b"/static/images/ahmad-khan.png", dashboard.data)
+        self.assertIn(b"/static/icons/ahmad-khan-icon.png", dashboard.data)
+
+        with self.client.get("/static/images/ahmad-khan.png") as avatar:
+            self.assertEqual(avatar.status_code, 200)
+            self.assertEqual(avatar.mimetype, "image/png")
+
+        manifest = self.client.get("/manifest.json").get_json()
+        self.assertEqual(manifest["name"], "Ahmad Khan")
+        with self.client.get(manifest["icons"][0]["src"]) as icon:
+            self.assertEqual(icon.mimetype, "image/png")
+
     def test_create_edit_complete_refresh_history_and_delete(self):
         category_id = self.store.list_categories()[0]["category_id"]
         create = self.client.post("/api/tasks", json={

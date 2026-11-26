@@ -6,8 +6,8 @@ def register_routes(app):
     def manifest():
         return app.response_class(
             """{
-  "name": "My Daily Planner",
-  "short_name": "Planner",
+  "name": "Ahmad Khan",
+  "short_name": "Ahmad Khan",
   "description": "Daily routine and productivity management",
   "start_url": "/",
   "scope": "/",
@@ -16,7 +16,7 @@ def register_routes(app):
   "background_color": "#f5f7fb",
   "theme_color": "#5b5bd6",
   "icons": [
-    {"src": "/static/icons/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+    {"src": "/static/icons/ahmad-khan-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
   ]
 }""",
             mimetype="application/manifest+json",
