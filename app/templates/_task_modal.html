@@ -1,0 +1,21 @@
+<div class="modal fade" id="taskModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="taskForm">
+      <div class="modal-header"><h5 class="modal-title">Add task</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <input type="hidden" name="id">
+        <div class="mb-3"><label class="form-label">Task name</label><input class="form-control" name="task_name" required maxlength="160"></div>
+        <div class="mb-3"><label class="form-label">Description</label><textarea class="form-control" name="description" rows="3"></textarea></div>
+        <div class="row g-3">
+          <div class="col-sm-6"><label class="form-label">Date</label><input class="form-control" type="date" name="task_date" required></div>
+          <div class="col-sm-6"><label class="form-label">Category</label><select class="form-select" name="category_id" id="categorySelect"></select></div>
+          <div class="col-sm-6"><label class="form-label">Start time</label><input class="form-control" type="time" name="start_time"></div>
+          <div class="col-sm-6"><label class="form-label">End time</label><input class="form-control" type="time" name="end_time"></div>
+          <div class="col-sm-6"><label class="form-label">Priority</label><select class="form-select" name="priority"><option>Low</option><option selected>Medium</option><option>High</option></select></div>
+          <div class="col-sm-6"><label class="form-label">Repeat</label><select class="form-select" name="recurrence"><option>None</option><option>Daily</option><option>Weekly</option></select></div>
+        </div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" type="submit">Save task</button></div>
+    </form>
+  </div>
+</div>

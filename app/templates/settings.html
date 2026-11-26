@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Settings | Dayflow{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Preferences</p><h1>Settings</h1></div></div>
+<div class="settings-grid">
+  <article class="panel"><h2>Appearance</h2><div class="setting-row"><div><strong>Dark mode</strong><p>Use a dark interface</p></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="darkModeSetting" {{ 'checked' if settings and settings.theme == 'dark' }}></div></div></article>
+  <article class="panel"><h2>Notifications</h2><div class="setting-row"><div><strong>Browser reminders</strong><p>Enable task reminder notifications</p></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="notificationSetting" {{ 'checked' if settings and settings.notification_enabled }}></div></div><label class="form-label mt-3">Reminder minutes</label><input type="number" min="1" class="form-control" id="reminderMinutes" value="{{ settings.reminder_minutes if settings else 15 }}"></article>
+  <article class="panel"><h2>Categories</h2><form id="categoryForm" class="d-flex gap-2"><input class="form-control" name="category_name" placeholder="New category" required><input class="form-control color-input" name="category_color" type="color" value="#4f46e5"><button class="btn btn-primary">Add</button></form><div id="categoryList" class="category-list mt-3"></div></article>
+  <article class="panel"><h2>Google Sheets database</h2><p class="text-muted">Tasks, categories, settings, and historical summaries are stored in the configured spreadsheet.</p><div id="databaseStatusDetails" class="sync-status">Checking Google Sheets connection...</div></article>
+</div>
+{% endblock %}

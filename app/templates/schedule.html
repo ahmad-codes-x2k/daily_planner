@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Schedule | Dayflow{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Daily timeline</p><h1>Schedule</h1></div><input class="form-control date-input" id="scheduleDate" type="date"></div>
+<div class="panel schedule-panel"><div class="timeline" id="timeline"></div></div>
+{% include "_task_modal.html" %}
+{% endblock %}

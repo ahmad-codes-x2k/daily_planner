@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Dayflow{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">Today’s overview</p><h1>Good <span id="dayPeriod">day</span></h1></div>
+  <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#taskModal"><i class="fa-solid fa-plus me-2"></i>Add task</button>
+</div>
+<section class="stat-grid">
+  <article class="stat-card"><div class="stat-icon indigo"><i class="fa-solid fa-list-check"></i></div><div><span>Total tasks</span><strong id="statTotal">0</strong></div></article>
+  <article class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div><div><span>Completed</span><strong id="statCompleted">0</strong></div></article>
+  <article class="stat-card"><div class="stat-icon amber"><i class="fa-solid fa-hourglass-half"></i></div><div><span>Pending</span><strong id="statPending">0</strong></div></article>
+  <article class="stat-card"><div class="stat-icon red"><i class="fa-solid fa-circle-exclamation"></i></div><div><span>Missed</span><strong id="statMissed">0</strong></div></article>
+  <article class="stat-card productivity-card"><div class="mini-gauge"><canvas id="miniGauge"></canvas><strong id="statProductivity">0%</strong></div><div><span>Productivity</span><small>Today</small></div></article>
+</section>
+<section class="dashboard-grid">
+  <article class="panel task-panel">
+    <div class="panel-header"><div><p class="eyebrow">Your plan</p><h2>Today’s tasks</h2></div><a href="/tasks">View all</a></div>
+    <div id="todayTaskList" class="task-list"></div>
+  </article>
+  <article class="panel">
+    <div class="panel-header"><div><p class="eyebrow">Task status</p><h2>Daily completion</h2></div></div>
+    <canvas id="dailyChart" height="220"></canvas>
+  </article>
+</section>
+<section class="dashboard-grid lower">
+  <article class="panel"><div class="panel-header"><div><p class="eyebrow">Last 7 days</p><h2>Weekly productivity</h2></div></div><canvas id="weeklyChart" height="220"></canvas></article>
+  <article class="panel"><div class="panel-header"><div><p class="eyebrow">By category</p><h2>Task distribution</h2></div></div><canvas id="categoryChart" height="220"></canvas></article>
+</section>
+{% include "_task_modal.html" %}
+{% endblock %}

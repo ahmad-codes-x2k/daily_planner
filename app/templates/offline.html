@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline | My Daily Planner</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="offline-page">
+  <main class="offline-card">
+    <i class="fa-solid fa-wifi-slash"></i>
+    <h1>You are offline</h1>
+    <p>The previously viewed planner data is unavailable until your connection returns. Existing changes remain queued locally.</p>
+    <button class="btn btn-primary" onclick="location.reload()">Try again</button>
+  </main>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="{{ settings.theme if settings else 'light' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5b5bd6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="My Daily Planner">
+  <link rel="manifest" href="{{ url_for('manifest') }}">
+  <link rel="icon" href="{{ url_for('static', filename='icons/app-icon.svg') }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/app-icon.svg') }}">
+  <title>{% block title %}Daily Planner{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/"><span class="brand-mark"><i class="fa-solid fa-check"></i></span><span>Dayflow</span></a>
+    <nav>
+      <a href="/" class="{{ 'active' if request.path == '/' }}"><i class="fa-solid fa-grid-2"></i><span>Dashboard</span></a>
+      <a href="/tasks" class="{{ 'active' if request.path == '/tasks' }}"><i class="fa-solid fa-list-check"></i><span>Tasks</span></a>
+      <a href="/schedule" class="{{ 'active' if request.path == '/schedule' }}"><i class="fa-solid fa-calendar-day"></i><span>Schedule</span></a>
+      <a href="/analytics" class="{{ 'active' if request.path == '/analytics' }}"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+      <a href="/history" class="{{ 'active' if request.path == '/history' }}"><i class="fa-solid fa-clock-rotate-left"></i><span>History</span></a>
+      <a href="/settings" class="{{ 'active' if request.path == '/settings' }}"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+    </nav>
+  </aside>
+  <main class="main-shell">
+    <header class="topbar">
+      <button class="icon-btn d-md-none" id="menuToggle" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+      <div class="date-block"><strong id="currentDate"></strong><span id="liveClock"></span></div>
+      <div class="top-actions">
+        <button class="icon-btn theme-toggle" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+        <span class="database-status" id="databaseStatus" title="Google Sheets database status"><i class="fa-solid fa-table-cells"></i><span>Sheets checking</span></span>
+      </div>
+    </header>
+    <div class="content">
+      <div class="storage-warning" id="storageWarning" role="alert" hidden></div>
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+  <div class="loading-indicator" id="loadingIndicator" aria-live="polite" hidden><span></span></div>
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <a href="/" class="{{ 'active' if request.path == '/' }}"><i class="fa-solid fa-grid-2"></i><span>Today</span></a>
+    <a href="/tasks" class="{{ 'active' if request.path == '/tasks' }}"><i class="fa-solid fa-list-check"></i><span>Tasks</span></a>
+    <button class="bottom-add" data-bs-toggle="modal" data-bs-target="#taskModal" aria-label="Add task"><i class="fa-solid fa-plus"></i></button>
+    <a href="/analytics" class="{{ 'active' if request.path == '/analytics' }}"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+    <a href="/settings" class="{{ 'active' if request.path == '/settings' }}"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+  </nav>
+  <button class="install-app-btn" id="installAppBtn" hidden><i class="fa-solid fa-download me-2"></i>Install app</button>
+  <div class="offline-banner" id="offlineBanner" role="status" hidden><i class="fa-solid fa-wifi me-2"></i>Offline mode — changes will queue locally for Google Sheets</div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Tasks | Dayflow{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Manage your work</p><h1>Tasks</h1></div><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#taskModal"><i class="fa-solid fa-plus me-2"></i>New task</button></div>
+<div class="panel">
+  <div class="task-toolbar">
+    <input class="form-control search-box" id="taskSearch" placeholder="Search tasks">
+    <input class="form-control" id="taskDateFilter" type="date">
+    <select class="form-select" id="taskStatusFilter"><option value="">All statuses</option><option>Pending</option><option>Completed</option><option>Missed</option></select>
+    <select class="form-select" id="taskPriorityFilter"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select>
+  </div>
+  <div class="table-responsive desktop-task-table"><table class="table task-table"><thead><tr><th></th><th>Task</th><th>Category</th><th>Date</th><th>Time</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody id="taskTableBody"></tbody></table></div>
+  <div class="mobile-task-list" id="mobileTaskList"></div>
+</div>
+{% include "_task_modal.html" %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/tasks.js') }}"></script>{% endblock %}

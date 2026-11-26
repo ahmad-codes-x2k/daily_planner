@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+instance/*.db
+.pytest_cache/
+.venv/
+venv/
+*service-account*.json
+*service_account*.json
+*serviceAccount*.json
+*credential*.json
+credentials*.json
+advance-casing-515808-f6-87b0c2f92311.json

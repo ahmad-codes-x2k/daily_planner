@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Analytics | Dayflow{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Performance</p><h1>Analytics</h1></div><input class="form-control date-input" id="analyticsMonth" type="month"></div>
+<section class="analytics-kpis">
+  <article class="kpi"><span>Average productivity</span><strong id="averageProductivity">0%</strong></article>
+  <article class="kpi"><span>Best day</span><strong id="bestDay">—</strong></article>
+  <article class="kpi"><span>Completed this month</span><strong id="monthCompleted">0</strong></article>
+  <article class="kpi"><span>Missed tasks</span><strong id="monthMissed">0</strong></article>
+</section>
+<section class="analytics-grid">
+  <article class="panel"><div class="panel-header"><h2>Weekly trend</h2></div><canvas id="analyticsWeekly" height="230"></canvas></article>
+  <article class="panel"><div class="panel-header"><h2>Monthly productivity</h2></div><canvas id="analyticsMonthly" height="230"></canvas></article>
+  <article class="panel"><div class="panel-header"><h2>Categories</h2></div><canvas id="analyticsCategories" height="230"></canvas></article>
+  <article class="panel"><div class="panel-header"><h2>Completed vs pending</h2></div><canvas id="analyticsDaily" height="230"></canvas></article>
+</section>
+{% endblock %}
